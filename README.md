@@ -22,7 +22,7 @@ Synapse is a full-stack AI chat platform built with **Next.js 16**, styled with 
 - **OAuth Authentication** — Sign in with Google or GitHub using Better Auth with Prisma adapter.
 - **Dark / Light / System Theme** — Full theming support via `next-themes` with theme-aware scrollbars, selections, and UI.
 - **Responsive Mobile-First UI** — Collapsible sidebar, sheet-based mobile navigation, responsive chat form, and touch-friendly interactions.
-- **Chat Management** — Create, search, delete chats. Infinite-scroll sidebar with date-grouped history (Today, Yesterday, Older).
+- **Chat Management** — Create, search, delete chats. Sidebar with date-grouped history (Today, Yesterday, Older) and pagenated Chats.
 - **Model Details Inspector** — View architecture, context length, input/output modalities, tokenizer, and provider info for each model.
 
 ---

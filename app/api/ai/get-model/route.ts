@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache"
 import { connection, NextResponse } from "next/server"
 
 type OpenRouterPricing = {
@@ -62,27 +63,34 @@ function isFreePrice(price: string) {
   return price.trim() !== "" && Number.isFinite(parsedPrice) && parsedPrice === 0
 }
 
+async function fetchOpenRouterModels(apiKey: string | undefined) {
+  "use cache"
+  cacheLife({
+    stale: 86_400,
+    revalidate: 86_400,
+    expire: 172_800,
+  })
+
+  const response = await fetch("https://openrouter.ai/api/v1/models", {
+    headers: {
+      Accept: "application/json",
+      ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
+    },
+  })
+
+  if (!response.ok) {
+    throw new Error(`OpenRouter models request failed with status ${response.status}`)
+  }
+
+  const body: unknown = await response.json()
+  return body
+}
+
 export async function GET() {
   await connection()
 
   try {
-    const apiKey = process.env.OPENROUTER_API_KEY
-    const response = await fetch("https://openrouter.ai/api/v1/models", {
-      headers: {
-        Accept: "application/json",
-        ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
-      },
-    })
-
-    if (!response.ok) {
-      console.error(`OpenRouter models request failed with status ${response.status}`)
-      return NextResponse.json(
-        { success: false, message: "OpenRouter API request failed" },
-        { status: 502 },
-      )
-    }
-
-    const body: unknown = await response.json()
+    const body = await fetchOpenRouterModels(process.env.OPENROUTER_API_KEY)
     if (!isOpenRouterModelsResponse(body)) {
       console.error("OpenRouter returned an invalid models response")
       return NextResponse.json(
