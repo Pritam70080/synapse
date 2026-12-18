@@ -3,13 +3,14 @@
 import { useEffect, useMemo, useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import { useChat } from "@ai-sdk/react"
-import { DefaultChatTransport, type UIMessage } from "ai"
+import { DefaultChatTransport } from "ai"
 import { toast } from "sonner"
+import type { ChatUIMessage } from "@/modules/chat/types"
 
 type UseChatMessagesOptions = {
   chatId: string
   model: string
-  initialMessages: UIMessage[]
+  initialMessages: ChatUIMessage[]
   autoTrigger?: boolean
 }
 
@@ -34,7 +35,7 @@ export function useChatMessages({
 
   const transport = useMemo(
     () =>
-      new DefaultChatTransport<UIMessage>({
+      new DefaultChatTransport<ChatUIMessage>({
         api: "/api/chat",
         fetch: (input, init) =>
           chatMutation.mutateAsync({ input, init }),
@@ -50,7 +51,7 @@ export function useChatMessages({
     [chatId, chatMutation, model, skipUserMessage],
   )
 
-  const chat = useChat({
+  const chat = useChat<ChatUIMessage>({
     id: chatId,
     messages: initialMessages,
     transport,

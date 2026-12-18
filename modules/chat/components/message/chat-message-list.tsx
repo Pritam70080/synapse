@@ -1,6 +1,5 @@
 "use client"
 
-import type { UIMessage } from "ai"
 import { MessageSquareText } from "lucide-react"
 import {
   Conversation,
@@ -10,12 +9,16 @@ import {
 } from "@/components/ai-elements/conversation"
 import { Shimmer } from "@/components/ai-elements/shimmer"
 import { ChatMessage } from "./chat-message"
+import type { ChatUIMessage } from "@/modules/chat/types"
+import type { ChatDocument } from "@/modules/chat/hooks/use-chat-documents"
 
 type ChatMessageListProps = {
-  messages: UIMessage[]
+  messages: ChatUIMessage[]
   onRetry: () => void
   canRetry: boolean
   isThinking?: boolean
+  documents?: ChatDocument[]
+  onRemoveAttachment?: (attachment: { id?: string; filename: string }) => Promise<void>
 }
 
 export function ChatMessageList({
@@ -23,6 +26,8 @@ export function ChatMessageList({
   onRetry,
   canRetry,
   isThinking = false,
+  documents = [],
+  onRemoveAttachment,
 }: ChatMessageListProps) {
   const lastAssistantIndex = messages.findLastIndex(
     (message) => message.role === "assistant",
@@ -43,6 +48,8 @@ export function ChatMessageList({
               <ChatMessage
                 key={message.id}
                 message={message}
+                documents={documents}
+                onRemoveAttachment={onRemoveAttachment}
                 isLastAssistantMessage={
                   message.role === "assistant" && index === lastAssistantIndex
                 }

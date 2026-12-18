@@ -86,6 +86,7 @@ model Chat {
   updatedAt DateTime @updatedAt
 
   messages Message[]
+  documents ChatDocument[]
 
   @@index([userId, updatedAt])
   @@map("chat")
@@ -116,4 +117,30 @@ model Message {
 
   @@index([chatId, createdAt])
   @@map("message")
+}
+
+model ChatDocument {
+  id        String               @id @default(cuid())
+  chatId    String
+  filename  String
+  size      Int
+  createdAt DateTime             @default(now())
+  chat      Chat                 @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  chunks    ChatDocumentChunk[]
+
+  @@index([chatId, createdAt])
+  @@map("chat_document")
+}
+
+model ChatDocumentChunk {
+  id         String        @id
+  documentId String
+  chunkIndex Int
+  pageNumber Int
+  content    String        @db.Text
+  embedding  Unsupported("vector(1536)")
+  document   ChatDocument  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, chunkIndex])
+  @@map("chat_document_chunk")
 }

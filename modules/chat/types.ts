@@ -1,3 +1,25 @@
+import type { UIMessage } from "ai"
+
+export type ChatCitationSource = {
+  id: number
+  filename: string
+  pageNumber: number
+  excerpt: string
+}
+
+export type ChatAttachment = {
+  id?: string
+  filename: string
+  size?: number
+}
+
+export type ChatMessageMetadata = {
+  sources?: ChatCitationSource[]
+  attachments?: ChatAttachment[]
+}
+
+export type ChatUIMessage = UIMessage<ChatMessageMetadata>
+
 export type FreeModel = {
   id: string
   name: string
