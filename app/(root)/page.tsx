@@ -5,7 +5,7 @@ import { LoadingState } from "@/components/loading-state";
 
 export default function Home() {
   return (
-    <section className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-4 py-8 sm:px-8">
+    <section className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-4 py-4 sm:px-8 sm:py-8">
       <Suspense
         fallback={
           <LoadingState label="Loading your chat..." />

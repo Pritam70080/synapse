@@ -11,6 +11,10 @@ Synapse is a full-stack AI chat platform built with **Next.js 16**, styled with 
 ![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?style=flat-square&logo=prisma)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=flat-square&logo=postgresql)
 
+## Screenshot
+
+![Synapse AI chat workspace](public/opengraph-image.webp)
+
 ---
 
 ## Features

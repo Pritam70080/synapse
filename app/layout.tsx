@@ -25,8 +25,61 @@ export const metadata: Metadata = {
     template: "%s | Synapse",
   },
   description:
-    "Synapse is a multi-model AI chat app. Explore and chat with multiple AI models in one workspace.",
+    "Chat with free AI models, upload PDFs, and get grounded answers with page citations using Synapse.",
   applicationName: "Synapse",
+  authors: [{ name: "Pritam" }],
+  creator: "Pritam",
+  publisher: "Synapse",
+  keywords: [
+    "AI chat",
+    "RAG",
+    "PDF chat",
+    "OpenRouter",
+    "pgvector",
+    "multi-model AI",
+  ],
+  category: "technology",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL || "https://synapse-ten-weld.vercel.app",
+  ),
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Synapse",
+    title: "Synapse - Grounded Multi-Model AI Chat",
+    description:
+      "Chat with free AI models and grounded PDF knowledge, with source and page citations.",
+    images: [
+      {
+        url: "/opengraph-image.webp",
+        width: 1920,
+        height: 1080,
+        alt: "Synapse AI chat workspace",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Synapse - Grounded Multi-Model AI Chat",
+    description:
+      "Chat with free AI models and grounded PDF knowledge, with source and page citations.",
+    images: ["/opengraph-image.webp"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
