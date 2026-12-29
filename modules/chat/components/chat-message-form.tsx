@@ -205,7 +205,7 @@ export function ChatMessageForm({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-background/95 via-background/68 to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 right-1.5 -z-10 bg-linear-to-t from-background/95 via-background/68 to-transparent"
         style={{
           maskImage:
             "linear-gradient(to bottom, transparent 0%, black 32%, black 100%)",
