@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation"
 import { toast } from "sonner"
 import { ThemeToggler } from "@/components/theme-toggler"
 import { Button } from "@/components/ui/button"
+import { GradientButton } from "@/components/gradient-button"
 import { useDeleteChat, useGetChats } from "@/modules/chat/hooks/use-chats"
 import { UserButton } from "@/modules/authentication/components/user-button"
 import {
@@ -53,7 +54,7 @@ type SidebarChat = {
   updatedAt: Date
 }
 
-export function ChatSidebar() {
+export function ChatSidebar({ resizable = false }: { resizable?: boolean }) {
   const [query, setQuery] = useState("")
   const { isMobile, setOpenMobile } = useSidebar()
   const pathname = usePathname()
@@ -107,7 +108,10 @@ export function ChatSidebar() {
   }, [chatPages, query])
 
   return (
-    <Sidebar>
+    <Sidebar
+      collapsible={resizable ? "none" : "offcanvas"}
+      className={resizable ? "w-full" : undefined}
+    >
       <SidebarHeader className="px-4 pb-4 pt-5">
         <Link href="/" className="flex items-center gap-3">
           <Image
@@ -124,7 +128,7 @@ export function ChatSidebar() {
       </SidebarHeader>
 
       <div className="space-y-3 px-4 pb-3">
-        <Button
+        <GradientButton
           nativeButton={false}
           render={<Link href="/" />}
           className="w-full justify-start gap-2"
@@ -134,7 +138,7 @@ export function ChatSidebar() {
         >
           <Plus aria-hidden="true" />
           New chat
-        </Button>
+        </GradientButton>
         <form
           role="search"
           onSubmit={(event) => event.preventDefault()}

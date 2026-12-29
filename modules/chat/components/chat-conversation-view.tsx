@@ -194,7 +194,7 @@ export function ChatConversationView({
   }
 
   return (
-    <div className="flex h-full min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden">
+    <div className="relative h-full max-h-full min-h-0 w-full min-w-0 flex-1 overflow-hidden">
       <ChatMessageList
         messages={chat.messages}
         documents={documents.documents}

@@ -47,7 +47,7 @@ function getTimeGreeting(minuteOfDay: number) {
     return { greeting: "Good afternoon", image: "/sun_hero.webp" }
   }
   if (hour >= 17 && hour < 21) {
-    return { greeting: "Good evening", image: "/sun_hero.webp" }
+    return { greeting: "Good evening", image: "/moon_hero.webp" }
   }
 
   return { greeting: "Good night", image: "/moon_hero.webp" }

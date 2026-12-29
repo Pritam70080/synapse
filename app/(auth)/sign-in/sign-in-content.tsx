@@ -4,7 +4,7 @@ import Image from "next/image"
 import { useEffect, useState } from "react"
 import { LoaderCircle } from "lucide-react"
 import { toast } from "sonner"
-import { Button } from "@/components/ui/button"
+import { GradientButton } from "@/components/gradient-button"
 import { authClient } from "@/lib/auth-client"
 import { SIGN_IN_PENDING_KEY } from "@/modules/authentication/components/auth-toast"
 
@@ -72,11 +72,10 @@ export function SignInContent() {
         </div>
 
         <div className="mt-7 space-y-2">
-          <Button
+          <GradientButton
             type="button"
-            variant="outline"
             size="lg"
-            className="h-12 w-full justify-center gap-3 bg-background font-medium"
+            className="h-12 w-full justify-center gap-3 font-medium"
             disabled={pendingProvider !== null}
             onClick={() => handleSignIn("google")}
           >
@@ -92,7 +91,7 @@ export function SignInContent() {
               />
             )}
             Continue with Google
-          </Button>
+          </GradientButton>
 
           <div className="flex items-center gap-3 py-1">
             <span aria-hidden="true" className="h-px flex-1 bg-border" />
@@ -100,11 +99,10 @@ export function SignInContent() {
             <span aria-hidden="true" className="h-px flex-1 bg-border" />
           </div>
 
-          <Button
+          <GradientButton
             type="button"
-            variant="outline"
             size="lg"
-            className="h-12 w-full justify-center gap-3 bg-background font-medium"
+            className="h-12 w-full justify-center gap-3 font-medium"
             disabled={pendingProvider !== null}
             onClick={() => handleSignIn("github")}
           >
@@ -116,11 +114,11 @@ export function SignInContent() {
                 alt=""
                 width={20}
                 height={20}
-                className="size-5 dark:invert"
+                className="size-5 invert dark:invert-0"
               />
             )}
             Continue with GitHub
-          </Button>
+          </GradientButton>
         </div>
 
         <p className="mt-6 text-center text-xs leading-5 text-muted-foreground">

@@ -12,6 +12,7 @@ import {
 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { GradientButton } from "@/components/gradient-button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -70,14 +71,13 @@ export function UserButton({
   if (!user) {
     return (
       <div className="flex flex-col items-start gap-1">
-        <Button
-          variant="outline"
+        <GradientButton
           nativeButton={false}
           render={<Link href="/sign-in" />}
           className={className}
         >
           Sign in
-        </Button>
+        </GradientButton>
         {sessionError ? (
           <span className="text-xs text-destructive" role="alert">
             Could not load your account.

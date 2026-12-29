@@ -6,7 +6,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 import { ArrowUp, LoaderCircle, Paperclip, Square } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useSidebar } from "@/components/ui/sidebar"
+import { GradientButton } from "@/components/gradient-button"
 import { Textarea } from "@/components/ui/textarea"
 import { ModelSelector } from "@/modules/chat/components/model-selector"
 import { useCreateChat } from "@/modules/chat/hooks/use-chats"
@@ -58,11 +58,9 @@ export function ChatMessageForm({
   const [selectedFiles, setSelectedFiles] = useState<{ id: string; file: File }[]>([])
   const [isUploading, setIsUploading] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
-  const { isMobile, state } = useSidebar()
   const createChat = useCreateChat()
   const router = useRouter()
   const queryClient = useQueryClient()
-  const left = !isMobile && state === "expanded" ? "var(--sidebar-width)" : "0px"
 
   const handleFileSelection = (files: FileList | null) => {
     if (!files?.length) return
@@ -203,23 +201,22 @@ export function ChatMessageForm({
 
   return (
     <div
-      className="pointer-events-none fixed right-0 bottom-0 z-20 max-w-full px-3 pb-4 pt-6 sm:px-8 sm:pb-8 sm:pt-10"
-      style={{ left }}
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-20 w-full max-w-full px-3 pb-3 pt-5 sm:px-8 sm:pb-5 sm:pt-7"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-background via-background/90 to-transparent"
+        className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-background/95 via-background/68 to-transparent"
         style={{
           maskImage:
-            "linear-gradient(to right, transparent, black 5%, black 95%, transparent)",
+            "linear-gradient(to bottom, transparent 0%, black 32%, black 100%)",
           WebkitMaskImage:
-            "linear-gradient(to right, transparent, black 5%, black 95%, transparent)",
+            "linear-gradient(to bottom, transparent 0%, black 32%, black 100%)",
         }}
       />
       <form
         aria-label="Start a chat"
         onSubmit={handleSubmit}
-        className="pointer-events-auto mx-auto max-w-3xl rounded-3xl border border-border bg-card/90 p-2 shadow-lg backdrop-blur-xl"
+        className="pointer-events-auto mx-auto max-w-3xl rounded-3xl border border-border/80 bg-card/95 p-2 shadow-lg"
       >
         {selectedFiles.length > 0 ? (
           <Attachments variant="list" className="mb-2 gap-1 px-1 pt-1">
@@ -314,7 +311,7 @@ export function ChatMessageForm({
           <Tooltip>
             <TooltipTrigger
               render={
-                <Button
+                <GradientButton
                   type={isChatActive ? "button" : "submit"}
                   size="icon"
                   disabled={isChatActive ? false : !canSend}
@@ -344,7 +341,7 @@ export function ChatMessageForm({
                   ) : (
                     <ArrowUp aria-hidden="true" />
                   )}
-                </Button>
+                </GradientButton>
               }
             />
             <TooltipContent side="top">

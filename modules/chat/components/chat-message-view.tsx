@@ -12,11 +12,15 @@ export function ChatMessageView({ userName }: ChatMessageViewProps) {
   const [message, setMessage] = useState("")
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-16 sm:space-y-32">
-      <ChatWelcomeTabs
-        userName={userName}
-        onMessageSelect={setMessage}
-      />
+    <div className="relative h-full min-h-0 w-full min-w-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-y-auto">
+        <div className="mx-auto w-full max-w-3xl space-y-16 px-1 pb-44 pt-4 sm:space-y-32 sm:pb-52 sm:pt-8">
+          <ChatWelcomeTabs
+            userName={userName}
+            onMessageSelect={setMessage}
+          />
+        </div>
+      </div>
       <ChatMessageForm message={message} onMessageChange={setMessage} />
     </div>
   )

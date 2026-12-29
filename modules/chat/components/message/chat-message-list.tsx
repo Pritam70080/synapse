@@ -34,8 +34,8 @@ export function ChatMessageList({
   )
 
   return (
-    <Conversation className="min-h-0">
-      <ConversationContent className="mx-auto w-full min-w-0 max-w-3xl gap-6 px-3 pb-36 pt-4 sm:px-6 sm:pb-40 sm:pt-8">
+    <Conversation className="absolute inset-0 min-h-0">
+      <ConversationContent className="mx-auto w-full min-w-0 max-w-3xl gap-6 px-3 pb-44 pt-4 sm:px-6 sm:pb-52 sm:pt-8">
         {messages.length === 0 ? (
           <ConversationEmptyState
             icon={<MessageSquareText className="size-10" />}
@@ -67,7 +67,7 @@ export function ChatMessageList({
           </>
         )}
       </ConversationContent>
-      <ConversationScrollButton />
+      <ConversationScrollButton className="bottom-36 sm:bottom-40" />
     </Conversation>
   )
 }
