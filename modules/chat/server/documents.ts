@@ -1,4 +1,4 @@
-import { PDFParse } from "pdf-parse"
+import { createRequire } from "node:module"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { Prisma } from "@/lib/generated/prisma/client"
@@ -10,6 +10,10 @@ import {
   type TextChunk,
 } from "@/modules/chat/server/chunking"
 import type { ChatCitationSource } from "@/modules/chat/types"
+
+type CanvasModule = {
+  DOMMatrix: typeof DOMMatrix
+}
 
 export const MAX_PDF_SIZE = 2 * 1024 * 1024
 export const MAX_PDF_FILES_PER_UPLOAD = 2
@@ -25,7 +29,6 @@ const pdfWorkerPath = path.join(
   "build",
   "pdf.worker.mjs",
 )
-PDFParse.setWorker(pathToFileURL(pdfWorkerPath).href)
 
 export const documentUploadSchema = z.object({
   chatId: z.string().trim().min(1).optional(),
@@ -62,6 +65,16 @@ async function extractPdfPages(file: File): Promise<PdfPage[]> {
   if (!header.includes("%PDF-")) {
     throw new PdfInputError(`${file.name} is not a valid PDF file.`)
   }
+
+  const require = createRequire(import.meta.url)
+  const canvasModuleName = "@napi-rs/canvas"
+  const canvas = require(canvasModuleName) as CanvasModule
+  if (!globalThis.DOMMatrix) {
+    Object.assign(globalThis, { DOMMatrix: canvas.DOMMatrix })
+  }
+
+  const { PDFParse } = await import("pdf-parse")
+  PDFParse.setWorker(pathToFileURL(pdfWorkerPath).href)
 
   const parser = new PDFParse({ data: bytes })
   try {
