@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport } from "ai"
@@ -27,6 +27,7 @@ export function useChatMessages({
 }: UseChatMessagesOptions) {
   const [shouldAutoTrigger, setShouldAutoTrigger] = useState(autoTrigger)
   const [skipUserMessage, setSkipUserMessage] = useState(autoTrigger)
+  const autoTriggerConsumed = useRef(false)
   const chatMutation = useMutation({
     mutationKey: ["chat", chatId],
     mutationFn: ({ input, init }: ChatPostVariables) =>
@@ -60,16 +61,28 @@ export function useChatMessages({
       toast.error("Couldn't generate a response. Please try again.")
     },
   })
-  const { sendMessage, status } = chat
+  const { regenerate, status } = chat
 
   useEffect(() => {
     if (!shouldAutoTrigger || status !== "ready") return
+    if (autoTriggerConsumed.current) return
 
-    void sendMessage().finally(() => {
-      setSkipUserMessage(false)
-      setShouldAutoTrigger(false)
-    })
-  }, [sendMessage, shouldAutoTrigger, status])
+    autoTriggerConsumed.current = true
+    void regenerate()
+      .then(() => {
+        const url = new URL(window.location.href)
+        url.searchParams.delete("autoTrigger")
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `${url.pathname}${url.search}${url.hash}`,
+        )
+      })
+      .finally(() => {
+        setSkipUserMessage(false)
+        setShouldAutoTrigger(false)
+      })
+  }, [regenerate, shouldAutoTrigger, status])
 
   return chat
 }

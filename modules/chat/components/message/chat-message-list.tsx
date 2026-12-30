@@ -5,7 +5,6 @@ import {
   Conversation,
   ConversationContent,
   ConversationEmptyState,
-  ConversationScrollButton,
 } from "@/components/ai-elements/conversation"
 import { Shimmer } from "@/components/ai-elements/shimmer"
 import { ChatMessage } from "./chat-message"
@@ -17,6 +16,7 @@ type ChatMessageListProps = {
   onRetry: () => void
   canRetry: boolean
   isThinking?: boolean
+  isStreaming?: boolean
   documents?: ChatDocument[]
   onRemoveAttachment?: (attachment: { id?: string; filename: string }) => Promise<void>
 }
@@ -26,6 +26,7 @@ export function ChatMessageList({
   onRetry,
   canRetry,
   isThinking = false,
+  isStreaming = false,
   documents = [],
   onRemoveAttachment,
 }: ChatMessageListProps) {
@@ -34,7 +35,15 @@ export function ChatMessageList({
   )
 
   return (
-    <Conversation className="absolute inset-0 min-h-0">
+    <Conversation
+      className="absolute inset-0 min-h-0"
+      targetScrollTop={
+        isStreaming
+          ? (_targetScrollTop, { scrollElement }) =>
+              scrollElement.scrollTop
+          : undefined
+      }
+    >
       <ConversationContent className="mx-auto w-full min-w-0 max-w-3xl gap-6 px-3 pb-44 pt-4 sm:px-6 sm:pb-52 sm:pt-8">
         {messages.length === 0 ? (
           <ConversationEmptyState
@@ -67,7 +76,6 @@ export function ChatMessageList({
           </>
         )}
       </ConversationContent>
-      <ConversationScrollButton className="bottom-36 sm:bottom-40" />
     </Conversation>
   )
 }

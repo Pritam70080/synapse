@@ -201,6 +201,9 @@ export function ChatConversationView({
         onRemoveAttachment={removeAttachment}
         onRetry={() => void chat.regenerate()}
         canRetry={chat.status === "ready" || chat.status === "error"}
+        isStreaming={
+          chat.status === "submitted" || chat.status === "streaming"
+        }
         isThinking={
           chat.status === "submitted" ||
           (chat.status === "streaming" &&
